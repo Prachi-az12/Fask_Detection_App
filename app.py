@@ -109,8 +109,6 @@
 # # Footer
 # st.markdown("<h5 style='text-align: center; color: white;'>Made with ❤️ using Streamlit & TensorFlow</h5>", unsafe_allow_html=True)
 
-
-
 import streamlit as st
 import numpy as np
 from PIL import Image
@@ -148,13 +146,21 @@ st.sidebar.info("Upload image or use camera to detect mask.")
 import gdown
 
 # Replace FILE_ID with your actual ID
-url = "https://drive.google.com/uc?id=1kiefN_JytTlXg9ei1K9NWXTANodKeqAM"
-output = "mask_final.keras"
-
-gdown.download(url, output, quiet=False)
+# url ="https://drive.google.com/file/d/14MZiAhzuPTSBGHQWFC1hA7OmDgquT_XJ/view?usp=drive_link"
+# #output = "mask_final.keras"
+# # Google Drive वरून डाउनलोड केल्यावर
+# output = "mask_final.h5"
+# gdown.download(url, output, quiet=False)
 
 # Load model
-model = load_model("mask_final.keras")
+model = load_model("mask_final.h5")
+
+
+
+# Load model
+#model = load_model("mask_final.keras")
+#model.save("mask_final.h5")
+
 
 
 
@@ -230,6 +236,10 @@ if st.session_state.open_camera:
 
 # Footer
 st.markdown("<h5 style='text-align: center; color: white;'>Made with ❤️ using Streamlit & TensorFlow</h5>", unsafe_allow_html=True)
+
+
+
+
 
 
 
